@@ -16,7 +16,7 @@ function transport(url) {
   let seq=0;
   return async(method,params=[])=>{
     const id=++seq;
-    check(['eth_chainId','eth_getBlockByNumber','eth_call','eth_getCode'].includes(method),'READ_ONLY');
+    check(['eth_chainId','eth_getBlockByNumber','eth_call','eth_getCode','eth_getTransactionReceipt','eth_getLogs'].includes(method),'READ_ONLY');
     try {
       const r=await fetch(url,{method:'POST',redirect:'error',signal:AbortSignal.timeout(9000),
         headers:{'content-type':'application/json'},body:JSON.stringify({id,method,params,jsonrpc:'2.0'})});
