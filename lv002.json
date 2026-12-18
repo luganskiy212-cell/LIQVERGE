@@ -1,0 +1,417 @@
+{
+  "observedUtc": "2026-12-18T18:00:47.855Z",
+  "verification": "UNCONFIRMED",
+  "attempts": [
+    {
+      "endpoint": "https://rpc.hyperliquid.xyz",
+      "report": {
+        "chainId": 999,
+        "km": "0x360c140e5344a1a0593d44b4ea6fc7c3daf0c473",
+        "k": "0xfd739d4e423301ce9385c1fb8850539d657c296d",
+        "w": "0x5555555555555555555555555555555555555555",
+        "quoter": "0x239f11a7a3e08f2b8110d4ca9f6b95d4c8865258",
+        "factory": "0xff7b3e8c00e57ea31477c32a5b52a58eea47b072",
+        "manager": "0x4ef8bbacee867efd6faa684b30ecd12df74c4a48",
+        "block": null,
+        "status": "BLOCKED",
+        "rows": [
+          {
+            "input": "1000000000000000000",
+            "grossHype": null,
+            "nest": {
+              "status": "ABI_UNVERIFIED",
+              "output": null
+            },
+            "routes": [
+              {
+                "fees": [
+                  1000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              },
+              {
+                "fees": [
+                  3000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              },
+              {
+                "fees": [
+                  10000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              }
+            ]
+          },
+          {
+            "input": "100000000000000000000",
+            "grossHype": null,
+            "nest": {
+              "status": "ABI_UNVERIFIED",
+              "output": null
+            },
+            "routes": [
+              {
+                "fees": [
+                  1000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              },
+              {
+                "fees": [
+                  3000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              },
+              {
+                "fees": [
+                  10000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              }
+            ]
+          },
+          {
+            "input": "1000000000000000000000",
+            "grossHype": null,
+            "nest": {
+              "status": "ABI_UNVERIFIED",
+              "output": null
+            },
+            "routes": [
+              {
+                "fees": [
+                  1000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              },
+              {
+                "fees": [
+                  3000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              },
+              {
+                "fees": [
+                  10000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              }
+            ]
+          }
+        ],
+        "error": "eth_chainId ENOTFOUND"
+      }
+    },
+    {
+      "endpoint": "https://hyperliquid.api.onfinality.io",
+      "report": {
+        "chainId": 999,
+        "km": "0x360c140e5344a1a0593d44b4ea6fc7c3daf0c473",
+        "k": "0xfd739d4e423301ce9385c1fb8850539d657c296d",
+        "w": "0x5555555555555555555555555555555555555555",
+        "quoter": "0x239f11a7a3e08f2b8110d4ca9f6b95d4c8865258",
+        "factory": "0xff7b3e8c00e57ea31477c32a5b52a58eea47b072",
+        "manager": "0x4ef8bbacee867efd6faa684b30ecd12df74c4a48",
+        "block": null,
+        "status": "BLOCKED",
+        "rows": [
+          {
+            "input": "1000000000000000000",
+            "grossHype": null,
+            "nest": {
+              "status": "ABI_UNVERIFIED",
+              "output": null
+            },
+            "routes": [
+              {
+                "fees": [
+                  1000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              },
+              {
+                "fees": [
+                  3000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              },
+              {
+                "fees": [
+                  10000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              }
+            ]
+          },
+          {
+            "input": "100000000000000000000",
+            "grossHype": null,
+            "nest": {
+              "status": "ABI_UNVERIFIED",
+              "output": null
+            },
+            "routes": [
+              {
+                "fees": [
+                  1000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              },
+              {
+                "fees": [
+                  3000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              },
+              {
+                "fees": [
+                  10000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              }
+            ]
+          },
+          {
+            "input": "1000000000000000000000",
+            "grossHype": null,
+            "nest": {
+              "status": "ABI_UNVERIFIED",
+              "output": null
+            },
+            "routes": [
+              {
+                "fees": [
+                  1000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              },
+              {
+                "fees": [
+                  3000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              },
+              {
+                "fees": [
+                  10000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              }
+            ]
+          }
+        ],
+        "error": "eth_chainId ENOTFOUND"
+      }
+    },
+    {
+      "endpoint": "https://999.rpc.thirdweb.com",
+      "report": {
+        "chainId": 999,
+        "km": "0x360c140e5344a1a0593d44b4ea6fc7c3daf0c473",
+        "k": "0xfd739d4e423301ce9385c1fb8850539d657c296d",
+        "w": "0x5555555555555555555555555555555555555555",
+        "quoter": "0x239f11a7a3e08f2b8110d4ca9f6b95d4c8865258",
+        "factory": "0xff7b3e8c00e57ea31477c32a5b52a58eea47b072",
+        "manager": "0x4ef8bbacee867efd6faa684b30ecd12df74c4a48",
+        "block": null,
+        "status": "BLOCKED",
+        "rows": [
+          {
+            "input": "1000000000000000000",
+            "grossHype": null,
+            "nest": {
+              "status": "ABI_UNVERIFIED",
+              "output": null
+            },
+            "routes": [
+              {
+                "fees": [
+                  1000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              },
+              {
+                "fees": [
+                  3000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              },
+              {
+                "fees": [
+                  10000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              }
+            ]
+          },
+          {
+            "input": "100000000000000000000",
+            "grossHype": null,
+            "nest": {
+              "status": "ABI_UNVERIFIED",
+              "output": null
+            },
+            "routes": [
+              {
+                "fees": [
+                  1000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              },
+              {
+                "fees": [
+                  3000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              },
+              {
+                "fees": [
+                  10000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              }
+            ]
+          },
+          {
+            "input": "1000000000000000000000",
+            "grossHype": null,
+            "nest": {
+              "status": "ABI_UNVERIFIED",
+              "output": null
+            },
+            "routes": [
+              {
+                "fees": [
+                  1000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              },
+              {
+                "fees": [
+                  3000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              },
+              {
+                "fees": [
+                  10000,
+                  100
+                ],
+                "status": "BLOCKED",
+                "legs": [],
+                "whype": null,
+                "netHype": null
+              }
+            ]
+          }
+        ],
+        "error": "eth_chainId ENOTFOUND"
+      }
+    }
+  ]
+}

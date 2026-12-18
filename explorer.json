@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-18",
+  "chainId": 999,
+  "block": null,
+  "timeUTC": null,
+  "mode": "Separate HyperEVMScan Read as Proxy observations. No common block or UTC time shown. Not a DEX quote.",
+  "manager": "https://hyperevmscan.io/address/0x4ef8bBaceE867eFd6Faa684B30ecD12DF74C4A48#readProxyContract",
+  "exLST": "0x360C140E5344A1A0593D44B4ea6Fc7C3DAf0C473",
+  "decimals": 18,
+  "EXLSTToHYPE": [
+    {
+      "kmHYPEraw": "1000000000000000000",
+      "HYPEraw": "1029368875332180433"
+    },
+    {
+      "kmHYPEraw": "100000000000000000000",
+      "HYPEraw": "102936887533218043367"
+    },
+    {
+      "kmHYPEraw": "1000000000000000000000",
+      "HYPEraw": "1029368875332180433674"
+    }
+  ],
+  "availableWithdrawals": "0",
+  "minimumWithdrawWhenLive": "0",
+  "exPhase": "3",
+  "blockedWithdrawalQueue": "0x22850d7cFbA41aE241BE61FC56295Db0C159a4ec",
+  "queue": "https://hyperevmscan.io/address/0x22850d7cFbA41aE241BE61FC56295Db0C159a4ec#readProxyContract",
+  "lastProcessedBlockedWithdrawal": "20",
+  "processableShares": "0",
+  "totalBlockedQueue": "11490223490322523920501"
+}

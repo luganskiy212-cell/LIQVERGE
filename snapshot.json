@@ -1,0 +1,297 @@
+{
+  "id": "LV-001B",
+  "network": "HyperEVM",
+  "chainId": 999,
+  "chainIdSource": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/hyperevm",
+  "blockNumber": null,
+  "blockHash": null,
+  "timestampUtc": null,
+  "observedAtUtc": "2026-12-18T17:43:37Z",
+  "status": "no_onchain_snapshot",
+  "rpc": {
+    "source": "https://rpc.hyperliquid.xyz/evm",
+    "method": "eth_chainId",
+    "receivedChainId": null,
+    "status": "dns_error",
+    "message": "curl: (6) Could not resolve host: rpc.hyperliquid.xyz"
+  },
+  "sources": "sources.md",
+  "tokens": {
+    "kmHYPE": {
+      "address": "0x360C140E5344A1A0593D44B4ea6Fc7C3DAf0C473",
+      "decimals": null
+    },
+    "kHYPE": {
+      "address": "0xfD739d4e423301CE9385c1fb8850539D657C296D",
+      "decimals": null
+    },
+    "WHYPE": {
+      "address": "0x5555555555555555555555555555555555555555",
+      "decimals": null
+    },
+    "HYPE": {
+      "address": null,
+      "decimals": 18
+    }
+  },
+  "tests": [
+    {
+      "amountInKmHype": "1",
+      "amountIn": null,
+      "routes": {
+        "direct": {
+          "status": "candidate_not_quoted",
+          "reason": "DIRECT_POOL_ABI_AND_QUOTER_UNVERIFIED",
+          "amountOutNative": null,
+          "gasCostNative": null,
+          "steps": [
+            {
+              "tokenIn": "kmHYPE",
+              "tokenOut": "WHYPE",
+              "method": "exact_input",
+              "pools": [
+                "0xb2b14c1097458278543139f66b82945c314d8b06"
+              ],
+              "status": "not_read",
+              "amountIn": null,
+              "amountInConsumed": null,
+              "amountOut": null
+            },
+            {
+              "tokenIn": "WHYPE",
+              "tokenOut": "HYPE",
+              "method": "unwrap",
+              "pools": [
+                "0x5555555555555555555555555555555555555555"
+              ],
+              "status": "not_read",
+              "amountIn": null,
+              "amountInConsumed": null,
+              "amountOut": null
+            }
+          ]
+        },
+        "viaKHype": {
+          "status": "candidate_not_quoted",
+          "reason": "RPC_DNS_FAILURE_AND_QUOTER_UNVERIFIED",
+          "amountOutNative": null,
+          "gasCostNative": null,
+          "steps": [
+            {
+              "tokenIn": "kmHYPE",
+              "tokenOut": "kHYPE",
+              "method": "exact_input",
+              "pools": [
+                "0x93f84253e43eed6a6406ca762b354bf7a94edd8d",
+                "0x5b25224b65e555925060ced0980944b9530eadfa",
+                "0x84459cadaa327df300bee90189156f598891181d"
+              ],
+              "status": "not_read",
+              "amountIn": null,
+              "amountInConsumed": null,
+              "amountOut": null
+            },
+            {
+              "tokenIn": "kHYPE",
+              "tokenOut": "WHYPE",
+              "method": "exact_input",
+              "pools": [
+                "0xbe352daf66af94ccf2012a154a67daef95facb91"
+              ],
+              "status": "not_read",
+              "amountIn": null,
+              "amountInConsumed": null,
+              "amountOut": null
+            },
+            {
+              "tokenIn": "WHYPE",
+              "tokenOut": "HYPE",
+              "method": "unwrap",
+              "pools": [
+                "0x5555555555555555555555555555555555555555"
+              ],
+              "status": "not_read",
+              "amountIn": null,
+              "amountInConsumed": null,
+              "amountOut": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "amountInKmHype": "100",
+      "amountIn": null,
+      "routes": {
+        "direct": {
+          "status": "candidate_not_quoted",
+          "reason": "DIRECT_POOL_ABI_AND_QUOTER_UNVERIFIED",
+          "amountOutNative": null,
+          "gasCostNative": null,
+          "steps": [
+            {
+              "tokenIn": "kmHYPE",
+              "tokenOut": "WHYPE",
+              "method": "exact_input",
+              "pools": [
+                "0xb2b14c1097458278543139f66b82945c314d8b06"
+              ],
+              "status": "not_read",
+              "amountIn": null,
+              "amountInConsumed": null,
+              "amountOut": null
+            },
+            {
+              "tokenIn": "WHYPE",
+              "tokenOut": "HYPE",
+              "method": "unwrap",
+              "pools": [
+                "0x5555555555555555555555555555555555555555"
+              ],
+              "status": "not_read",
+              "amountIn": null,
+              "amountInConsumed": null,
+              "amountOut": null
+            }
+          ]
+        },
+        "viaKHype": {
+          "status": "candidate_not_quoted",
+          "reason": "RPC_DNS_FAILURE_AND_QUOTER_UNVERIFIED",
+          "amountOutNative": null,
+          "gasCostNative": null,
+          "steps": [
+            {
+              "tokenIn": "kmHYPE",
+              "tokenOut": "kHYPE",
+              "method": "exact_input",
+              "pools": [
+                "0x93f84253e43eed6a6406ca762b354bf7a94edd8d",
+                "0x5b25224b65e555925060ced0980944b9530eadfa",
+                "0x84459cadaa327df300bee90189156f598891181d"
+              ],
+              "status": "not_read",
+              "amountIn": null,
+              "amountInConsumed": null,
+              "amountOut": null
+            },
+            {
+              "tokenIn": "kHYPE",
+              "tokenOut": "WHYPE",
+              "method": "exact_input",
+              "pools": [
+                "0xbe352daf66af94ccf2012a154a67daef95facb91"
+              ],
+              "status": "not_read",
+              "amountIn": null,
+              "amountInConsumed": null,
+              "amountOut": null
+            },
+            {
+              "tokenIn": "WHYPE",
+              "tokenOut": "HYPE",
+              "method": "unwrap",
+              "pools": [
+                "0x5555555555555555555555555555555555555555"
+              ],
+              "status": "not_read",
+              "amountIn": null,
+              "amountInConsumed": null,
+              "amountOut": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "amountInKmHype": "1000",
+      "amountIn": null,
+      "routes": {
+        "direct": {
+          "status": "candidate_not_quoted",
+          "reason": "DIRECT_POOL_ABI_AND_QUOTER_UNVERIFIED",
+          "amountOutNative": null,
+          "gasCostNative": null,
+          "steps": [
+            {
+              "tokenIn": "kmHYPE",
+              "tokenOut": "WHYPE",
+              "method": "exact_input",
+              "pools": [
+                "0xb2b14c1097458278543139f66b82945c314d8b06"
+              ],
+              "status": "not_read",
+              "amountIn": null,
+              "amountInConsumed": null,
+              "amountOut": null
+            },
+            {
+              "tokenIn": "WHYPE",
+              "tokenOut": "HYPE",
+              "method": "unwrap",
+              "pools": [
+                "0x5555555555555555555555555555555555555555"
+              ],
+              "status": "not_read",
+              "amountIn": null,
+              "amountInConsumed": null,
+              "amountOut": null
+            }
+          ]
+        },
+        "viaKHype": {
+          "status": "candidate_not_quoted",
+          "reason": "RPC_DNS_FAILURE_AND_QUOTER_UNVERIFIED",
+          "amountOutNative": null,
+          "gasCostNative": null,
+          "steps": [
+            {
+              "tokenIn": "kmHYPE",
+              "tokenOut": "kHYPE",
+              "method": "exact_input",
+              "pools": [
+                "0x93f84253e43eed6a6406ca762b354bf7a94edd8d",
+                "0x5b25224b65e555925060ced0980944b9530eadfa",
+                "0x84459cadaa327df300bee90189156f598891181d"
+              ],
+              "status": "not_read",
+              "amountIn": null,
+              "amountInConsumed": null,
+              "amountOut": null
+            },
+            {
+              "tokenIn": "kHYPE",
+              "tokenOut": "WHYPE",
+              "method": "exact_input",
+              "pools": [
+                "0xbe352daf66af94ccf2012a154a67daef95facb91"
+              ],
+              "status": "not_read",
+              "amountIn": null,
+              "amountInConsumed": null,
+              "amountOut": null
+            },
+            {
+              "tokenIn": "WHYPE",
+              "tokenOut": "HYPE",
+              "method": "unwrap",
+              "pools": [
+                "0x5555555555555555555555555555555555555555"
+              ],
+              "status": "not_read",
+              "amountIn": null,
+              "amountInConsumed": null,
+              "amountOut": null
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "gas": {
+    "status": "not_estimated",
+    "unit": "HYPE wei",
+    "unwrapRequired": true
+  },
+  "explorerEvidence": "explorer.json"
+}
