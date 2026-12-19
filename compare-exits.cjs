@@ -136,6 +136,7 @@ function quoteResult(route, input, grossHype, attempt, observedUtc) {
     observedUtc,
     whype,
     netHype,
+    routeProof: proofReason === null && Array.isArray(route?.legs) && route.legs.length === 2,
     grossGapWei: grossHype === null || whype === null ? null : String(BigInt(grossHype) - BigInt(whype)),
     grossGapReason: grossHype === null || whype === null ? 'GROSS_HYPE_OR_WHYPE_UNAVAILABLE' : null,
     error: route?.error ?? null,
@@ -165,7 +166,7 @@ function rank(row, verified, attempts) {
   const best = ranking.filter(quote => quote.gapToBestWei === '0');
   return {
     ranking, rankingReason: null, best, tie: best.length > 1,
-    rankingScope: attempts.some(attempt => attempt.status !== 'PROJECT_X_COMPLETE') ||
+    rankingScope: verified.some(index => attempts[index].status !== 'PROJECT_X_COMPLETE') ||
       candidates.length < quotes.length ? 'BEST_AMONG_VERIFIED_QUOTES' : 'VERIFIED_QUOTES'
   };
 }
@@ -300,4 +301,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = {compareExits};
+module.exports = {compareExits, amount, fees, host, list, readBlock, timeReason, utc};
