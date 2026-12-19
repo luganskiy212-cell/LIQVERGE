@@ -151,7 +151,8 @@ function renderQuote(quote, index, row, scan, comparison, assessment) {
   const assessed = assessment?.status === 'ASSESSED' ?
     assessment.routes.find(route => route.fees?.join('/') === quote.fees?.join('/')) : null;
   const fees = quote.fees?.map(fee => (fee / 10000).toLocaleString('ru-RU', {maximumFractionDigits: 4}) + ' %').join(' / ') ?? '—';
-  const verified = quote.reasons.length === 0 && quote.routeProof;
+  const verified = quote.reasons.every(reason => comparison.freshSnapshot && reason === 'NET_HYPE_UNAVAILABLE') &&
+    quote.routeProof;
   const legs = list(raw?.legs);
   return `<article class="route">
     <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · ${fees}</span></div>
@@ -165,7 +166,7 @@ function renderQuote(quote, index, row, scan, comparison, assessment) {
     <details><summary>Доказательства маршрута</summary>
       <dl class="facts">
         ${evidenceField('Статус', label(quote.status))}
-        ${evidenceField('RPC', `<code>${escape(attempt.endpoint)}</code>`)}
+        ${evidenceField('RPC', `<code>${comparison.freshSnapshot ? quote.attempt + 1 : escape(attempt.endpoint)}</code>`)}
         ${evidenceField('Блок', quote.block ? explorerLink('block', quote.block.number, quote.block.number) : 'Блок не зафиксирован')}
         ${evidenceField('Хеш блока', `<code>${escape(quote.block?.hash)}</code>`)}
         ${evidenceField('Время блока', timestamp(quote.block?.utc))}
@@ -221,9 +222,9 @@ function renderVolume(size, explorer, scan, comparison, risk) {
         </details>
       </article>
       <article class="card">
-        <p class="eyebrow">Project X · текущие данные</p>
-        <h2>Котировка недоступна</h2>
-        <p class="muted">Офлайн-режим. Сравнение ниже использует сохранённый снимок RPC.</p>
+        <p class="eyebrow">Project X · ${comparison.freshSnapshot ? 'сохранённый снимок RPC' : 'текущие данные'}</p>
+        <h2>${comparison.freshSnapshot ? 'Симуляции подтверждены' : 'Котировка недоступна'}</h2>
+        <p class="muted">${comparison.freshSnapshot ? 'Два RPC подтвердили симуляции на одном блоке.' : 'Офлайн-режим. Сравнение ниже использует сохранённый снимок RPC.'}</p>
         <dl class="facts">
           ${evidenceField('Исторический снимок', timestamp(comparison.scan?.observedUtc ?? scan?.observedUtc))}
           ${evidenceField('Подтверждение', label(comparison.scan?.verification ?? comparison.scanReason))}
@@ -250,7 +251,7 @@ function renderVolume(size, explorer, scan, comparison, risk) {
         : `<p class="muted">${label(row?.rankingReason ?? comparison.scanReason ?? 'NO_COMPARABLE_QUOTES')}</p>`}
       <div class="route-grid">${row?.quotes.map((quote, index) => renderQuote(quote, index, row, scan, comparison, assessed ? assessment : null)).join('') || '<p class="muted">Маршруты для этого объёма отсутствуют в снимке.</p>'}</div>
       <details class="card nest"><summary>Nest · исторический снимок · ${timestamp(comparison.scan?.observedUtc ?? scan?.observedUtc)}</summary>
-        ${row?.observations.map(entry => `<p>${label(entry.nest.status)} · ${exact(entry.nest.output)} · <code>${escape(comparison.scan?.attempts[entry.attempt]?.endpoint)}</code></p>`).join('') ?? '<p>Чтение для этого объёма отсутствует.</p>'}
+        ${row?.observations.map(entry => `<p>${label(entry.nest.status)} · ${exact(entry.nest.output)} · <code>${comparison.freshSnapshot ? 'RPC ' + (entry.attempt + 1) : escape(comparison.scan?.attempts[entry.attempt]?.endpoint)}</code></p>`).join('') ?? '<p>Чтение для этого объёма отсутствует.</p>'}
       </details>
     </section>
   </section>`;
@@ -409,7 +410,7 @@ function render(explorer, scan, comparison, risk) {
   <nav aria-label="Разделы"><a href="#main">Маршруты</a><a href="#queue">Очередь</a><a href="#history">История</a></nav>
 </div></header>
 <main id="main" class="shell">
-  <div class="mast"><div><p class="eyebrow">HyperEVM / Офлайн</p><h1>Выход из kmHYPE</h1>
+  <div class="mast"><div><p class="eyebrow">HyperEVM / ${comparison.freshSnapshot ? 'Сохранённый снимок' : 'Офлайн'}</p><h1>Выход из kmHYPE</h1>
     <p>Контрактный эквивалент, сохранённые маршруты и выплаты из очереди.</p></div>
     <div class="selector"><p id="volume-label">Объём, kmHYPE</p>
     <div class="controls" role="group" aria-labelledby="volume-label">
@@ -435,21 +436,31 @@ function render(explorer, scan, comparison, risk) {
 `;
 }
 
+function buildDashboard({explorer, scan, history, asOf, maxAgeSeconds, live = false}) {
+  const opts = {asOf, maxAgeSeconds};
+  const comparison = compareExits(scan, history, opts);
+  comparison.freshSnapshot = live;
+  const risk = assessRisk(comparison, opts);
+  return render(explorer, scan, comparison, risk).replace(/[ \t]+$/gm, '');
+}
+
 function run(args) {
   const opts = options(args);
   const explorer = readJson(join(__dirname, 'explorer.json'));
   const scan = readJson(opts.scan, opts.scan === join(__dirname, 'lv002.json'));
   const history = readJson(join(__dirname, 'queue-sample.json'), true);
-  const comparison = compareExits(scan, history, opts);
-  const risk = assessRisk(comparison, opts);
-  const html = render(explorer, scan, comparison, risk).replace(/[ \t]+$/gm, '');
+  const html = buildDashboard({...opts, explorer, scan, history});
   writeFileSync(join(__dirname, 'LIQVERGE.html'), html, 'utf8');
   console.log('LIQVERGE.html');
 }
 
-try {
-  run(process.argv.slice(2));
-} catch (error) {
-  console.error(error.message);
-  process.exitCode = 2;
+if (require.main === module) {
+  try {
+    run(process.argv.slice(2));
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 2;
+  }
 }
+
+module.exports = {buildDashboard, readJson};
