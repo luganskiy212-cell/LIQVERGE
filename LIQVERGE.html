@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LIQVERGE — выход из kmHYPE</title>
+<style>
+:root{color-scheme:dark;--bg:#111415;--surface:#191d1e;--line:#323b3b;--text:#eef3ed;--muted:#a9b5b0;--mint:#9aefbe;--amber:#f3cb8b;--mono:ui-monospace,Consolas,monospace;font:16px/1.5 system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 82% 0%,#1d2a27 0,transparent 35rem),var(--bg);color:var(--text)}
+[hidden]{display:none!important}
+a{color:var(--mint);text-underline-offset:.2em}
+a:hover{color:#d5ffe6}
+:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+.shell{width:min(calc(100% - 64px),1280px);margin-inline:auto}
+.top{border-bottom:1px solid var(--line);background:#121616}
+.top .shell,.brand,.top nav{display:flex;align-items:center;gap:22px}
+.top .shell{justify-content:space-between;min-height:72px}
+.brand{gap:12px;color:var(--text);font-size:.92rem;font-weight:750;letter-spacing:.13em;text-decoration:none}
+.mark{width:37px;height:37px;color:var(--mint);flex:none}
+.top nav a{font-size:.87rem;font-weight:550;color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--mint)}
+main{padding:55px 0 42px}
+.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:28px}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:clamp(2rem,4.7vw,4.6rem);line-height:1.04;letter-spacing:-.06em;margin:.55rem 0 .65rem}
+h2{font-size:clamp(1.23rem,2.4vw,1.7rem);line-height:1.2;letter-spacing:-.035em}
+h3{font-size:1rem}
+h4{font-size:.87rem}
+.mast p:not(.eyebrow){color:var(--muted)}
+.eyebrow,.source-date{font:600 .76rem/1.45 var(--mono);letter-spacing:.04em;color:var(--mint);margin-bottom:8px}
+.source-date{margin:13px 0 0;color:var(--muted)}
+.selector p{font-size:.82rem;margin-bottom:7px}
+.controls{display:flex;gap:3px;background:#151919;border:1px solid var(--line);border-radius:8px;padding:4px}
+.controls button{font:650 .91rem/1 var(--mono);padding:11px 15px;border:0;border-radius:4px;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
+.controls button:hover{color:#fff}
+.controls button[aria-pressed=true]{background:var(--mint);color:#15241d}
+.overview,.route-grid,.queue-grid,.payment-facts,.facts{display:grid;gap:14px}
+.overview{grid-template-columns:1.2fr 1fr}
+.card,.route{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:21px}
+.reference{background:linear-gradient(125deg,#20322b,#1a2121 80%);border-color:#3a5849}
+.hero-value{font-size:clamp(2.2rem,5vw,4.5rem);line-height:1.06;font-weight:700;letter-spacing:-.07em;margin:12px 0 4px;color:var(--mint);font-variant-numeric:tabular-nums}
+.hero-value span{font-size:.38em;letter-spacing:0;font-weight:560}
+.hero-value span:first-child:not(:last-child){font-size:inherit;font-weight:inherit;letter-spacing:inherit}
+.reference-foot{margin:15px 0 9px}
+.muted{color:var(--muted)}
+h2+.muted,.section-head+.muted{margin-top:8px}
+.section-head,.route-head,.payment-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pill{display:inline-flex;align-items:center;border:1px solid #53635c;border-radius:6px;padding:4px 8px;color:#c0d0c8;font-size:.73rem;font-weight:600;flex:none}
+.warning{border-color:#685339;color:var(--amber);background:#2b241a}
+.positive{border-color:#456a55;color:var(--mint);background:#20332a}
+.risk,.routes,.queue,.history{margin-top:18px}
+.risk .reasons{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}
+.reasons{margin:10px 0 0;padding-inline-start:20px;font-size:.82rem;color:#cbd2ce;overflow-wrap:anywhere}
+.reasons code{font-size:.7rem;color:var(--muted)}
+.routes>.muted{font-size:.91rem;margin:6px 0 9px}
+.route-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.route-head .muted{font-size:.8rem}
+.route-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 0}
+.route-metrics dd{font-weight:650;font-variant-numeric:tabular-nums}
+.queue-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+dt{font-size:.78rem;color:var(--muted)}
+dd{margin:4px 0 0;overflow-wrap:anywhere;font-size:.91rem}
+.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+code,time{font-family:var(--mono);overflow-wrap:anywhere}
+.facts time,.payment-facts time{font-size:.81rem}
+details{border-top:1px solid var(--line);margin-top:11px;padding-top:9px}
+details summary{cursor:pointer;color:var(--mint);font-size:.86rem;font-weight:600}
+details p{margin:7px 0 0}
+details.card{padding:13px 21px}
+.ranking{margin-bottom:10px}
+.ranking ol{margin-bottom:0}
+.leg{border-left:2px solid var(--line);margin:14px 0 0;padding-left:9px}
+.queue,.history{scroll-margin:20px}
+.history-list{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.payment{padding:14px;border:1px solid var(--line);border-radius:8px;background:#151919}
+.payment-head span{font:600 .84rem/1.45 var(--mono);color:var(--mint)}
+.payment>p{margin-top:7px;font-size:.84rem}
+.payment-facts{grid-template-columns:1fr 1fr 1fr;margin:10px 0 0}
+meter{display:block;width:100%;height:8px;appearance:none;margin:11px 0;background:#303e37;border:0;border-radius:3px;overflow:hidden}
+meter::-webkit-meter-bar{height:8px;border:0;border-radius:3px;background:#303e37}
+meter::-webkit-meter-optimum-value{background:var(--mint)}
+meter::-moz-meter-bar{background:var(--mint)}
+footer{color:var(--muted);border-top:1px solid var(--line);padding:19px 0 26px;font-size:.81rem}
+@media(max-width:1050px){.route-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.shell{width:calc(100% - 32px)}main{padding-top:32px}.mast{display:block;margin-bottom:18px}.selector{margin-top:19px}.controls{width:fit-content}.overview,.route-grid,.history-list{grid-template-columns:1fr}.queue-grid,.risk .reasons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.top .shell,.top nav{gap:10px}.top .shell{min-height:60px}.brand{gap:7px;letter-spacing:.08em;font-size:.8rem}.top nav a{font-size:.75rem}.mark{width:30px;height:30px}.card,.route{padding:15px}.risk .reasons{grid-template-columns:1fr}.section-head{flex-wrap:wrap}.queue-grid,.payment-facts{gap:9px}.payment-facts{grid-template-columns:1fr 1fr}}
+</style></head>
+<body><header class="top"><div class="shell">
+  <a class="brand" href="#main"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+    <rect x="1" y="1" width="38" height="38" rx="8" fill="#243b31" stroke="#426253"/>
+    <path d="M10 10v19h10M17 10l8 19 8-19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg> LIQVERGE</a>
+  <nav aria-label="Разделы"><a href="#main">Маршруты</a><a href="#queue">Очередь</a><a href="#history">История</a></nav>
+</div></header>
+<main id="main" class="shell">
+  <div class="mast"><div><p class="eyebrow">HyperEVM / Офлайн</p><h1>Выход из kmHYPE</h1>
+    <p>Контрактный эквивалент, сохранённые маршруты и выплаты из очереди.</p></div>
+    <div class="selector"><p id="volume-label">Объём, kmHYPE</p>
+    <div class="controls" role="group" aria-labelledby="volume-label">
+      <button type="button" aria-controls="volume-1" aria-pressed="false">1</button><button type="button" aria-controls="volume-100" aria-pressed="false">100</button><button type="button" aria-controls="volume-1000" aria-pressed="true">1 000</button>
+    </div></div></div>
+  <section class="volume" id="volume-1" aria-label="1 kmHYPE" hidden>
+    <div class="overview">
+      <article class="card reference">
+        <p class="eyebrow">Историческое наблюдение · <time datetime="2026-12-18">18.12.2026</time></p>
+        <h2>Расчёт ExchangeManager</h2>
+        <p class="hero-value">1,029369 <span>HYPE</span></p>
+        <p class="muted">Контрактный эквивалент 1 kmHYPE до сборов</p>
+        <p class="source-date">Номер блока и время UTC не зафиксированы</p>
+        <div class="reference-foot"><a href="https://hyperevmscan.io/address/0x4ef8bBaceE867eFd6Faa684B30ecD12DF74C4A48#readProxyContract" target="_blank" rel="noopener noreferrer">EXLSTToHYPE в HyperEVMScan <span aria-hidden="true">↗</span></a></div>
+        <details><summary>Точные значения и ограничения</summary>
+          <dl class="facts"><div><dt>Вход</dt><dd><code>1000000000000000000</code> wei</dd></div>
+          <div><dt>Эквивалент</dt><dd><code>1029368875332180433</code> wei</dd></div>
+          <div><dt>Источник</dt><dd>Историческое чтение · <time datetime="2026-12-18">18.12.2026</time></dd></div></dl>
+          <p>HyperEVMScan не показал номер блока и время UTC. Значение отражает расчёт контракта до сборов. Рыночная цена и срок выплаты неизвестны.</p>
+        </details>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Project X · текущие данные</p>
+        <h2>Котировка недоступна</h2>
+        <p class="muted">Офлайн-режим. Сравнение ниже использует сохранённый снимок RPC.</p>
+        <dl class="facts">
+          <div><dt>Исторический снимок</dt><dd><time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></dd></div>
+          <div><dt>Подтверждение</dt><dd>Совпадение RPC не подтверждено</dd></div>
+          <div><dt>Момент оценки</dt><dd><time datetime="2026-12-18T18:01:00Z">2026-12-18 18:01:00 UTC</time></dd></div>
+          <div><dt>Допустимый возраст</dt><dd>300 с</dd></div>
+        </dl>
+      </article>
+    </div>
+    <section class="card risk">
+      <div class="section-head"><div><p class="eyebrow">Проверка сохранённого снимка</p>
+      <h2>Оценка риска</h2></div>
+      <span class="pill warning" data-status="ASSESSMENT_UNAVAILABLE">Оценка недоступна</span></div>
+      <p class="muted">При сборе снимка DNS не смог разрешить имена RPC-серверов. Блок и котировки отсутствуют.</p>
+        <details><summary>Подробности проверки</summary><ul class="reasons"><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Нет двух совпавших проверок на разных RPC <code>MATCHING_ATTEMPTS_UNAVAILABLE</code></li><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Покрытие неполное <code>COVERAGE_INCOMPLETE</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li><li>Блок котировки не удалось подтвердить <code>QUOTE_BLOCK_DISAGREES</code></li></ul></details>
+    </section>
+    <section class="routes" aria-label="Сравнение маршрутов">
+      <div class="section-head"><div><p class="eyebrow">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+        <h2>Сравнение маршрутов</h2></div></div>
+      <p class="muted">kmHYPE → kHYPE → WHYPE. Суммы округлены до шести знаков. Точные значения в wei доступны в доказательствах.</p>
+      <p class="muted">Нет сопоставимых котировок</p>
+      <div class="route-grid"><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 0,1 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://rpc.hyperliquid.xyz</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>1000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 0,3 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://rpc.hyperliquid.xyz</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>1000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 1 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://rpc.hyperliquid.xyz</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>1000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 0,1 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://hyperliquid.api.onfinality.io</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>1000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 0,3 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://hyperliquid.api.onfinality.io</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>1000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 1 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://hyperliquid.api.onfinality.io</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>1000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 0,1 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://999.rpc.thirdweb.com</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>1000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 0,3 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://999.rpc.thirdweb.com</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>1000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 1 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://999.rpc.thirdweb.com</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>1000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article></div>
+      <details class="card nest"><summary>Nest · исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></summary>
+        <p>ABI не подтверждён · — · <code>https://rpc.hyperliquid.xyz</code></p><p>ABI не подтверждён · — · <code>https://hyperliquid.api.onfinality.io</code></p><p>ABI не подтверждён · — · <code>https://999.rpc.thirdweb.com</code></p>
+      </details>
+    </section>
+  </section><section class="volume" id="volume-100" aria-label="100 kmHYPE" hidden>
+    <div class="overview">
+      <article class="card reference">
+        <p class="eyebrow">Историческое наблюдение · <time datetime="2026-12-18">18.12.2026</time></p>
+        <h2>Расчёт ExchangeManager</h2>
+        <p class="hero-value">102,936888 <span>HYPE</span></p>
+        <p class="muted">Контрактный эквивалент 100 kmHYPE до сборов</p>
+        <p class="source-date">Номер блока и время UTC не зафиксированы</p>
+        <div class="reference-foot"><a href="https://hyperevmscan.io/address/0x4ef8bBaceE867eFd6Faa684B30ecD12DF74C4A48#readProxyContract" target="_blank" rel="noopener noreferrer">EXLSTToHYPE в HyperEVMScan <span aria-hidden="true">↗</span></a></div>
+        <details><summary>Точные значения и ограничения</summary>
+          <dl class="facts"><div><dt>Вход</dt><dd><code>100000000000000000000</code> wei</dd></div>
+          <div><dt>Эквивалент</dt><dd><code>102936887533218043367</code> wei</dd></div>
+          <div><dt>Источник</dt><dd>Историческое чтение · <time datetime="2026-12-18">18.12.2026</time></dd></div></dl>
+          <p>HyperEVMScan не показал номер блока и время UTC. Значение отражает расчёт контракта до сборов. Рыночная цена и срок выплаты неизвестны.</p>
+        </details>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Project X · текущие данные</p>
+        <h2>Котировка недоступна</h2>
+        <p class="muted">Офлайн-режим. Сравнение ниже использует сохранённый снимок RPC.</p>
+        <dl class="facts">
+          <div><dt>Исторический снимок</dt><dd><time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></dd></div>
+          <div><dt>Подтверждение</dt><dd>Совпадение RPC не подтверждено</dd></div>
+          <div><dt>Момент оценки</dt><dd><time datetime="2026-12-18T18:01:00Z">2026-12-18 18:01:00 UTC</time></dd></div>
+          <div><dt>Допустимый возраст</dt><dd>300 с</dd></div>
+        </dl>
+      </article>
+    </div>
+    <section class="card risk">
+      <div class="section-head"><div><p class="eyebrow">Проверка сохранённого снимка</p>
+      <h2>Оценка риска</h2></div>
+      <span class="pill warning" data-status="ASSESSMENT_UNAVAILABLE">Оценка недоступна</span></div>
+      <p class="muted">При сборе снимка DNS не смог разрешить имена RPC-серверов. Блок и котировки отсутствуют.</p>
+        <details><summary>Подробности проверки</summary><ul class="reasons"><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Нет двух совпавших проверок на разных RPC <code>MATCHING_ATTEMPTS_UNAVAILABLE</code></li><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Покрытие неполное <code>COVERAGE_INCOMPLETE</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li><li>Блок котировки не удалось подтвердить <code>QUOTE_BLOCK_DISAGREES</code></li></ul></details>
+    </section>
+    <section class="routes" aria-label="Сравнение маршрутов">
+      <div class="section-head"><div><p class="eyebrow">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+        <h2>Сравнение маршрутов</h2></div></div>
+      <p class="muted">kmHYPE → kHYPE → WHYPE. Суммы округлены до шести знаков. Точные значения в wei доступны в доказательствах.</p>
+      <p class="muted">Нет сопоставимых котировок</p>
+      <div class="route-grid"><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 0,1 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://rpc.hyperliquid.xyz</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>100000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 0,3 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://rpc.hyperliquid.xyz</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>100000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 1 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://rpc.hyperliquid.xyz</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>100000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 0,1 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://hyperliquid.api.onfinality.io</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>100000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 0,3 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://hyperliquid.api.onfinality.io</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>100000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 1 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://hyperliquid.api.onfinality.io</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>100000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 0,1 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://999.rpc.thirdweb.com</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>100000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 0,3 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://999.rpc.thirdweb.com</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>100000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 1 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://999.rpc.thirdweb.com</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>100000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article></div>
+      <details class="card nest"><summary>Nest · исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></summary>
+        <p>ABI не подтверждён · — · <code>https://rpc.hyperliquid.xyz</code></p><p>ABI не подтверждён · — · <code>https://hyperliquid.api.onfinality.io</code></p><p>ABI не подтверждён · — · <code>https://999.rpc.thirdweb.com</code></p>
+      </details>
+    </section>
+  </section><section class="volume" id="volume-1000" aria-label="1 000 kmHYPE">
+    <div class="overview">
+      <article class="card reference">
+        <p class="eyebrow">Историческое наблюдение · <time datetime="2026-12-18">18.12.2026</time></p>
+        <h2>Расчёт ExchangeManager</h2>
+        <p class="hero-value">1 029,368875 <span>HYPE</span></p>
+        <p class="muted">Контрактный эквивалент 1 000 kmHYPE до сборов</p>
+        <p class="source-date">Номер блока и время UTC не зафиксированы</p>
+        <div class="reference-foot"><a href="https://hyperevmscan.io/address/0x4ef8bBaceE867eFd6Faa684B30ecD12DF74C4A48#readProxyContract" target="_blank" rel="noopener noreferrer">EXLSTToHYPE в HyperEVMScan <span aria-hidden="true">↗</span></a></div>
+        <details><summary>Точные значения и ограничения</summary>
+          <dl class="facts"><div><dt>Вход</dt><dd><code>1000000000000000000000</code> wei</dd></div>
+          <div><dt>Эквивалент</dt><dd><code>1029368875332180433674</code> wei</dd></div>
+          <div><dt>Источник</dt><dd>Историческое чтение · <time datetime="2026-12-18">18.12.2026</time></dd></div></dl>
+          <p>HyperEVMScan не показал номер блока и время UTC. Значение отражает расчёт контракта до сборов. Рыночная цена и срок выплаты неизвестны.</p>
+        </details>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Project X · текущие данные</p>
+        <h2>Котировка недоступна</h2>
+        <p class="muted">Офлайн-режим. Сравнение ниже использует сохранённый снимок RPC.</p>
+        <dl class="facts">
+          <div><dt>Исторический снимок</dt><dd><time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></dd></div>
+          <div><dt>Подтверждение</dt><dd>Совпадение RPC не подтверждено</dd></div>
+          <div><dt>Момент оценки</dt><dd><time datetime="2026-12-18T18:01:00Z">2026-12-18 18:01:00 UTC</time></dd></div>
+          <div><dt>Допустимый возраст</dt><dd>300 с</dd></div>
+        </dl>
+      </article>
+    </div>
+    <section class="card risk">
+      <div class="section-head"><div><p class="eyebrow">Проверка сохранённого снимка</p>
+      <h2>Оценка риска</h2></div>
+      <span class="pill warning" data-status="ASSESSMENT_UNAVAILABLE">Оценка недоступна</span></div>
+      <p class="muted">При сборе снимка DNS не смог разрешить имена RPC-серверов. Блок и котировки отсутствуют.</p>
+        <details><summary>Подробности проверки</summary><ul class="reasons"><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Нет двух совпавших проверок на разных RPC <code>MATCHING_ATTEMPTS_UNAVAILABLE</code></li><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Покрытие неполное <code>COVERAGE_INCOMPLETE</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li><li>Блок котировки не удалось подтвердить <code>QUOTE_BLOCK_DISAGREES</code></li></ul></details>
+    </section>
+    <section class="routes" aria-label="Сравнение маршрутов">
+      <div class="section-head"><div><p class="eyebrow">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+        <h2>Сравнение маршрутов</h2></div></div>
+      <p class="muted">kmHYPE → kHYPE → WHYPE. Суммы округлены до шести знаков. Точные значения в wei доступны в доказательствах.</p>
+      <p class="muted">Нет сопоставимых котировок</p>
+      <div class="route-grid"><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 0,1 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://rpc.hyperliquid.xyz</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>1000000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 0,3 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://rpc.hyperliquid.xyz</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>1000000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 1 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://rpc.hyperliquid.xyz</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>1000000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 0,1 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://hyperliquid.api.onfinality.io</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>1000000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 0,3 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://hyperliquid.api.onfinality.io</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>1000000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 1 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://hyperliquid.api.onfinality.io</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>1000000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 0,1 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://999.rpc.thirdweb.com</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>1000000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 0,3 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://999.rpc.thirdweb.com</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>1000000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article><article class="route">
+    <div class="route-head"><div><h3>Project X</h3><span class="muted">Комиссии пулов · 1 % / 0,01 %</span></div>
+    <span class="pill warning">Путь не подтверждён</span></div>
+    <dl class="route-metrics">
+      <div><dt>До газа, WHYPE</dt><dd>—</dd></div>
+      <div><dt>После газа, HYPE</dt><dd>—</dd></div>
+      <div><dt>Газ, HYPE</dt><dd>—</dd></div>
+    </dl>
+    <p class="source-date">Исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></p>
+    <details><summary>Доказательства маршрута</summary>
+      <dl class="facts">
+        <div><dt>Статус</dt><dd>Чтение заблокировано</dd></div>
+        <div><dt>RPC</dt><dd><code>https://999.rpc.thirdweb.com</code></dd></div>
+        <div><dt>Блок</dt><dd>Блок не зафиксирован</dd></div>
+        <div><dt>Хеш блока</dt><dd><code>—</code></dd></div>
+        <div><dt>Время блока</dt><dd>дата или время недоступны</dd></div>
+        <div><dt>Вход</dt><dd><code>1000000000000000000000</code> wei</dd></div>
+        <div><dt>До газа</dt><dd>—</dd></div>
+        <div><dt>После газа</dt><dd>—</dd></div>
+        <div><dt>Газ</dt><dd>—</dd></div>
+        <div><dt>Разница с лучшим результатом после газа</dt><dd>—</dd></div>
+        <div><dt>Разница с расчётом контракта на этом же блоке</dt><dd>—</dd></div>
+      </dl><ul class="reasons"><li>Блок не зафиксирован <code>BLOCK_MISSING</code></li><li>Нет подтверждённого совпадения RPC <code>VERIFICATION_NOT_MATCH</code></li><li>Симуляция отсутствует <code>QUOTE_NOT_SIMULATED</code></li><li>Сумма до газа отсутствует <code>GROSS_WHYPE_UNAVAILABLE</code></li><li>Сумма после газа отсутствует <code>NET_HYPE_UNAVAILABLE</code></li><li>GROSS_HYPE_OR_WHYPE_UNAVAILABLE</li><li>eth_chainId ENOTFOUND</li><li>Доказательство пути отсутствует <code>ROUTE_PROOF_UNAVAILABLE</code></li></ul>
+
+    </details>
+  </article></div>
+      <details class="card nest"><summary>Nest · исторический снимок · <time datetime="2026-12-18T18:00:47.855Z">2026-12-18 18:00:47.855 UTC</time></summary>
+        <p>ABI не подтверждён · — · <code>https://rpc.hyperliquid.xyz</code></p><p>ABI не подтверждён · — · <code>https://hyperliquid.api.onfinality.io</code></p><p>ABI не подтверждён · — · <code>https://999.rpc.thirdweb.com</code></p>
+      </details>
+    </section>
+  </section>
+  <section class="card queue" id="queue">
+    <div class="section-head"><div><p class="eyebrow">Исторические чтения · <time datetime="2026-12-18">18.12.2026</time></p><h2>Состояние очереди</h2></div>
+    <a href="https://hyperevmscan.io/address/0x22850d7cFbA41aE241BE61FC56295Db0C159a4ec#readProxyContract" target="_blank" rel="noopener noreferrer">Контракт очереди <span aria-hidden="true">↗</span></a></div>
+    <dl class="queue-grid"><div><dt>Доступно к выводу</dt><dd><span><code>0</code> wei</span></dd></div><div><dt>Доли к обработке</dt><dd><span><code>0</code> wei</span></dd></div><div><dt>Всего долей в очереди</dt><dd><span><code>11490223490322523920501</code> wei</span></dd></div>
+      <div><dt>Последний обработанный индекс</dt><dd><code>20</code></dd></div></dl>
+    <p class="muted">Состояние на момент отдельных чтений HyperEVMScan. Общий блок и время UTC не зафиксированы.</p>
+  </section>
+  <section class="card history" id="history">
+    <div class="section-head"><div><p class="eyebrow">Историческая выборка · очередь</p><h2>Прошлые выплаты</h2></div>
+      <span class="pill">4 записей</span></div>
+    <p class="muted">Полосы показывают время от заявки до выплаты в выбранных транзакциях. Максимальная длительность в выборке занимает всю шкалу. Срок следующей выплаты неизвестен.</p>
+    <div class="history-list"><article class="payment">
+        <div class="payment-head"><h3>Заявка № 3</h3><span>Длительность неизвестна</span></div>
+        <p class="muted">В выборке нет даты заявки.</p>
+        <dl class="payment-facts">
+          <div><dt>Историческая заявка</dt><dd>Дата отсутствует</dd></div>
+          <div><dt>Историческая выплата</dt><dd><time datetime="2026-11-27T04:42:54.000Z">2026-11-27 04:42:54.000 UTC</time></dd></div>
+          <div><dt>Выплачено, HYPE</dt><dd>513,232857</dd></div>
+        </dl>
+        <details><summary>Сумма и транзакции</summary>
+          <dl class="facts">
+            <div><dt>Выплачено</dt><dd><code>513232857450163302809</code> wei</dd></div>
+            <div><dt>Длительность, с</dt><dd>—</dd></div>
+            <div><dt>Заявка</dt><dd><span class="muted">Транзакция заявки · источник недоступен</span></dd></div>
+            <div><dt>Выплата</dt><dd><a href="https://hyperevmscan.io/tx/0xabbeee568f672f8b5a340869d5b2b8d7ba9a166cb822bb284e5d2182fa6bdad6" target="_blank" rel="noopener noreferrer">Транзакция выплаты <span aria-hidden="true">↗</span></a></dd></div>
+
+          </dl><ul class="reasons"><li>В выборке отсутствует дата заявки или выплаты <code>EVENT_TIME_UNAVAILABLE</code></li><li>REQUEST_TX_UNAVAILABLE</li></ul>
+        </details>
+      </article><article class="payment">
+        <div class="payment-head"><h3>Заявка № 1</h3><span>39 д 21 ч 34 мин</span></div>
+        <meter min="0" max="4059238" value="3447252" aria-label="Длительность от заявки до выплаты">39 д 21 ч 34 мин</meter>
+        <dl class="payment-facts">
+          <div><dt>Историческая заявка</dt><dd><time datetime="2026-10-19T21:41:21.000Z">2026-10-19 21:41:21.000 UTC</time></dd></div>
+          <div><dt>Историческая выплата</dt><dd><time datetime="2026-11-28T19:15:33.000Z">2026-11-28 19:15:33.000 UTC</time></dd></div>
+          <div><dt>Выплачено, HYPE</dt><dd>1,096331</dd></div>
+        </dl>
+        <details><summary>Сумма и транзакции</summary>
+          <dl class="facts">
+            <div><dt>Выплачено</dt><dd><code>1096330832535883890</code> wei</dd></div>
+            <div><dt>Длительность, с</dt><dd>3447252</dd></div>
+            <div><dt>Заявка</dt><dd><a href="https://hyperevmscan.io/tx/0x73f39d5c9aa5333578ab6cf62bcfeaacb37329659e792751047c13f667488f05" target="_blank" rel="noopener noreferrer">Транзакция заявки <span aria-hidden="true">↗</span></a></dd></div>
+            <div><dt>Выплата</dt><dd><a href="https://hyperevmscan.io/tx/0x5bb5c1abfc7dfe9b7242b5c8fc5ca999a5a11fa953d3ab66db6dcc4f1c8e1939" target="_blank" rel="noopener noreferrer">Транзакция выплаты <span aria-hidden="true">↗</span></a></dd></div>
+
+          </dl>
+        </details>
+      </article><article class="payment">
+        <div class="payment-head"><h3>Заявка № 2</h3><span>39 д 21 ч 29 мин</span></div>
+        <meter min="0" max="4059238" value="3446984" aria-label="Длительность от заявки до выплаты">39 д 21 ч 29 мин</meter>
+        <dl class="payment-facts">
+          <div><dt>Историческая заявка</dt><dd><time datetime="2026-10-19T21:46:14.000Z">2026-10-19 21:46:14.000 UTC</time></dd></div>
+          <div><dt>Историческая выплата</dt><dd><time datetime="2026-11-28T19:15:58.000Z">2026-11-28 19:15:58.000 UTC</time></dd></div>
+          <div><dt>Выплачено, HYPE</dt><dd>100,865290</dd></div>
+        </dl>
+        <details><summary>Сумма и транзакции</summary>
+          <dl class="facts">
+            <div><dt>Выплачено</dt><dd><code>100865290382963262208</code> wei</dd></div>
+            <div><dt>Длительность, с</dt><dd>3446984</dd></div>
+            <div><dt>Заявка</dt><dd><a href="https://hyperevmscan.io/tx/0xa16d1704f4f44b931672fd4e4f1e68452cf469b549d097713738768e207f5a74" target="_blank" rel="noopener noreferrer">Транзакция заявки <span aria-hidden="true">↗</span></a></dd></div>
+            <div><dt>Выплата</dt><dd><a href="https://hyperevmscan.io/tx/0xf84a1416e4926211e93a96de26ed67f48757f9ac5d5900d6f60556561299785c" target="_blank" rel="noopener noreferrer">Транзакция выплаты <span aria-hidden="true">↗</span></a></dd></div>
+
+          </dl>
+        </details>
+      </article><article class="payment">
+        <div class="payment-head"><h3>Заявка № 4</h3><span>46 д 23 ч 33 мин</span></div>
+        <meter min="0" max="4059238" value="4059238" aria-label="Длительность от заявки до выплаты">46 д 23 ч 33 мин</meter>
+        <dl class="payment-facts">
+          <div><dt>Историческая заявка</dt><dd><time datetime="2026-10-20T03:13:04.000Z">2026-10-20 03:13:04.000 UTC</time></dd></div>
+          <div><dt>Историческая выплата</dt><dd><time datetime="2026-12-06T02:47:02.000Z">2026-12-06 02:47:02.000 UTC</time></dd></div>
+          <div><dt>Выплачено, HYPE</dt><dd>920,885900</dd></div>
+        </dl>
+        <details><summary>Сумма и транзакции</summary>
+          <dl class="facts">
+            <div><dt>Выплачено</dt><dd><code>920885899527661127244</code> wei</dd></div>
+            <div><dt>Длительность, с</dt><dd>4059238</dd></div>
+            <div><dt>Заявка</dt><dd><a href="https://hyperevmscan.io/tx/0x946e899589741892df32a445e0f5bb6b94db94424ac1f9cd398d98531e941d99" target="_blank" rel="noopener noreferrer">Транзакция заявки <span aria-hidden="true">↗</span></a></dd></div>
+            <div><dt>Выплата</dt><dd><a href="https://hyperevmscan.io/tx/0x643f20c76d20b702bc35a4777ab86ea0fc89c638a249805b4ad4acf9a0610eed" target="_blank" rel="noopener noreferrer">Транзакция выплаты <span aria-hidden="true">↗</span></a></dd></div>
+            <div><dt>Возможный батч</dt><dd><time datetime="2026-11-28T01:31:54.000Z">2026-11-28 01:31:54.000 UTC</time> · <a href="https://hyperevmscan.io/tx/0xf27697604d13dda37397033dbadbb4651efa641b9234d29ab80cc01c3b38852d" target="_blank" rel="noopener noreferrer">Транзакция батча <span aria-hidden="true">↗</span></a></dd></div>
+          </dl>
+        </details>
+      </article></div>
+  </section>
+</main>
+<footer><div class="shell">LIQVERGE · HyperEVM · Источники открываются в HyperEVMScan при наличии сети.</div></footer>
+<script>
+  const buttons = [...document.querySelectorAll('.controls button')];
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const control of buttons) {
+        const active = control === button;
+        control.setAttribute('aria-pressed', String(active));
+        document.getElementById(control.getAttribute('aria-controls')).hidden = !active;
+      }
+    });
+  }
+</script></body></html>
